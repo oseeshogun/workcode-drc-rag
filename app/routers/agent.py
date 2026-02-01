@@ -56,7 +56,7 @@ def _verify_app_check(request: Request) -> None:
 async def chat_stream(
     request: Request,
     body: Annotated[ChatBody, Body()],
-    _: Annotated[None, Depends(_verify_app_check)],
+    # _: Annotated[None, Depends(_verify_app_check)],
 ):
     def event_iter():
         stream_input: Any = {
@@ -77,7 +77,8 @@ async def chat_stream(
                 last.get("content") if isinstance(last, dict) else None
             )
             response_metadata = getattr(last, "response_metadata", None) or (
-                last.get("response_metadata") if isinstance(last, dict) else None
+                last.get("response_metadata") if isinstance(
+                    last, dict) else None
             )
 
             usage_metadata = getattr(last, "usage_metadata", None) or (
