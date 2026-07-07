@@ -18,7 +18,7 @@ A FastAPI service exposing a legal-assistant agent specialized in the **Code du 
 
 ## Requirements
 
-- Python 3.11+ (see `venv/` for the existing virtual environment)
+- Python 3.11–3.13 (**not 3.14+** — `langchain-pinecone` requires `<3.14`; version pinned in `.python-version`)
 - A Pinecone serverless index (1024 dimensions, cosine metric)
 - API keys for DeepSeek (chat model) and Pinecone (embeddings + vector index)
 
