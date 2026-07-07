@@ -1,14 +1,18 @@
-from agent.vector_store import vector_store
+from pinecone.exceptions import NotFoundException
 
-from .load_document import load_document
+from agent.vector_store import index, vector_store
+
 from .text_splitter import split_documents
-
-file_path = (
-    "https://legalrdc.com/wp-content/uploads/2019/12/Code_du_travail_LegalRDC-1.pdf"
-)
+from .yaml_loader import load_articles
 
 
 def index_documents():
-    docs = load_document(file_path)
+    docs = load_articles()
     all_splits = split_documents(docs)
+    # Clear previous corpus so reindexing never accumulates duplicates
+    try:
+        index.delete(delete_all=True)
+    except NotFoundException:
+        # Pinecone returns 404 when the namespace is already empty
+        pass
     vector_store.add_documents(documents=all_splits)
