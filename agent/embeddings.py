@@ -1,6 +1,6 @@
 from dotenv import load_dotenv
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from langchain_pinecone import PineconeEmbeddings
 
 load_dotenv()
 
-embeddings = GoogleGenerativeAIEmbeddings(model="models/text-embedding-004")
+embeddings = PineconeEmbeddings(model="llama-text-embed-v2")

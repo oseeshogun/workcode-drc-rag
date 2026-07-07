@@ -5,15 +5,11 @@ class Settings(BaseSettings):
     langsmith_tracing: bool = False
     langsmith_api_key: str = ""
 
-    google_api_key: str = ""
+    deepseek_api_key: str = ""
 
-    mongodb_uri: str = ""
+    pinecone_api_key: str = ""
 
-    mongodb_db: str = ""
-
-    mongodb_collection: str = ""
-
-    mongodb_index: str = ""
+    pinecone_index_host: str = ""
 
     firebase_service_account_file: str = ""
 
